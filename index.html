@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6; /* Fondo rosita suave */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Evita barras de desplazamiento cuando el botón se mueve */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Espacio para un gif o imagen opcional */
+        .image-container img {
+            max-width: 200px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative; /* Necesario para el posicionamiento del botón No */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            background-color: #ff2a55;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            position: relative; /* Inicialmente relativo, luego cambia a absoluto en JS */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="image-container">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Osito">
+        </div>
+        
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">¡Sí!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        // Función para mover el botón aleatoriamente
+        const moveButton = () => {
+            // Obtener dimensiones de la ventana y del botón
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Calcular nueva posición aleatoria manteniéndolo dentro de la pantalla
+            // Restamos el tamaño del botón para que no se salga de los bordes
+            const newX = Math.random() * (windowWidth - btnWidth);
+            const newY = Math.random() * (windowHeight - btnHeight);
+
+            // Aplicar estilos para moverlo
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        };
+
+        // Evento para mouse (PC)
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Evento para pantallas táctiles (Celular) - se mueve al intentar tocarlo
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que se haga click
+            moveButton();
+        });
+
+        // Acción del botón Sí
+        yesBtn.addEventListener('click', () => {
+            alert('¡Sabía que dirías que sí! ❤️ Te amito mucho mi monita.');
+            // Opcional: Redirigir a otra página o poner música
+            // window.location.href = 'otra_pagina.html';
+        });
+    </script>
+
+</body>
+</html>
